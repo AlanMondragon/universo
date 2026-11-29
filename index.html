@@ -1,0 +1,567 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset=utf8>
+  <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #000
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    [hidden]:not([hidden=until-found i]) {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <title>El universo de mi vida</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@500;700&display=swap">
+  <style>
+    /* Un universo todo rosa. Arriba vive el polvo de estrellas, abajo las palabras. */
+    :root {
+      color-scheme: light;
+      --fondo: #05051a;
+      --nube: #21134d;
+      --rosa: #c2185b;
+      --acento: #a30f52;
+      --tinta: #f8efff;
+      --suave: #e0559a;
+      --luz: #fff;
+      --script: "Parisienne", cursive;
+      --texto: "Quicksand", system-ui, sans-serif
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--tinta);
+      font-family: var(--texto);
+      font-weight: 500;
+      overflow-x: hidden
+    }
+
+    #cielo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(85, 47, 150, .48), transparent 38%),
+        radial-gradient(ellipse at 82% 72%, rgba(174, 38, 120, .26), transparent 42%),
+        radial-gradient(circle at 50% 45%, #17143b 0, #08081d 44%, #02030a 100%)
+    }
+
+    main {
+      position: relative;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      max-width: 560px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      padding-block: 16px 22px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px))
+    }
+
+    #figura {
+      flex: 1;
+      min-height: 270px;
+      position: relative
+    }
+
+    #telon {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      background: #080820
+    }
+
+    #control-musica {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top, 0px));
+      right: max(12px, env(safe-area-inset-right, 0px));
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid #ffffff30;
+      border-radius: 99px;
+      background: #090820c9;
+      box-shadow: 0 4px 18px #0006;
+      backdrop-filter: blur(10px)
+    }
+
+    #musica-toggle {
+      border: 0;
+      padding: 2px;
+      color: #ffd4e9;
+      background: none;
+      font-size: .9rem
+    }
+
+    #volumen-musica {
+      width: 72px;
+      accent-color: #ff8fc7;
+      cursor: pointer
+    }
+
+    #nivel-musica {
+      min-width: 2.5ch;
+      color: #f7efff;
+      font-size: .75rem;
+      text-align: right
+    }
+
+    .solo-lector {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    #panel {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px
+    }
+
+    h1 {
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 11vw, 3.8rem);
+      line-height: 1.15;
+      margin: 0;
+      color: #ffd4e9;
+      text-shadow: 0 0 8px #e96bac, 0 0 26px #7d42a8;
+      text-wrap: balance
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 36ch;
+      color: #f7efff;
+      text-shadow: 0 2px 12px #05051a, 0 0 18px #08051c;
+      text-wrap: pretty
+    }
+
+    #nota {
+      color: #ffacd0;
+      font-weight: 700;
+      min-height: 3.4em
+    }
+
+    #nota:empty {
+      display: none
+    }
+
+    button {
+      font: 700 1rem var(--texto);
+      cursor: pointer;
+      touch-action: manipulation
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--tinta);
+      outline-offset: 3px
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 99px;
+      padding: 14px 30px;
+      color: var(--luz);
+      background: linear-gradient(90deg, var(--rosa) var(--p, 100%), #e0559a var(--p, 100%));
+      box-shadow: 0 4px 22px #c2185b55;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none
+    }
+
+    #mantener {
+      touch-action: none;
+      --p: 0%
+    }
+
+    .toque {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      border: 0;
+      background: none;
+      padding: 0;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 24px
+    }
+
+    .estrella {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      margin: -27px;
+      border: 0;
+      background: none;
+      padding: 0;
+      color: var(--suave);
+      font-size: 30px;
+      line-height: 1;
+      animation: titila 1.8s ease-in-out infinite
+    }
+
+    .estrella.on {
+      color: var(--rosa);
+      text-shadow: 0 0 6px #fff, 0 0 18px #fff;
+      animation: none;
+      font-size: 38px
+    }
+
+    @keyframes titila {
+      50% {
+        transform: scale(1.25);
+        opacity: .65
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .estrella {
+        animation: none
+      }
+
+    }
+
+    @media(max-width:380px) {
+      #volumen-musica {
+        width: 56px
+      }
+    }
+  </style>
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <canvas id="telon" aria-hidden="true" hidden></canvas>
+  <audio id="musica" src="cancion.mp3" loop preload="auto"></audio>
+  <div id="control-musica" aria-label="Control de música">
+    <button id="musica-toggle" type="button" aria-label="Reproducir música" title="Reproducir música">▶</button>
+    <input id="volumen-musica" type="range" min="0" max="100" value="3" aria-label="Volumen de la música">
+    <span id="nivel-musica">3%</span>
+    <span id="estado-musica" class="solo-lector" aria-live="polite"></span>
+  </div>
+  <main>
+    <div id="figura"></div>
+    <section id="panel" aria-live="polite">
+      <h1 id="titulo">Un universo para ti</h1>
+      <p id="texto">Mi vida, en este universo la primera flor nació de polvo de estrellas, y nació para ti. Aquí cada
+        cosa existe por una sola razón: amarte. Toma mi mano, que ya nos vamos.</p>
+      <p id="nota"></p>
+      <button class="btn" id="seguir">Despegar contigo ♥</button>
+    </section>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id), cv = $('cielo'), g = cv.getContext('2d'), fig = $('figura'), panel = $('panel');
+    const musica = $('musica'), botonMusica = $('musica-toggle'), controlVolumen = $('volumen-musica'), nivelMusica = $('nivel-musica'), estadoMusica = $('estado-musica');
+    let musicaIniciada = false, iniciandoMusica = false;
+    musica.volume = .03;
+    function actualizarControlMusica() {
+      const reproduciendo = !musica.paused;
+      botonMusica.textContent = reproduciendo ? 'Ⅱ' : '▶';
+      botonMusica.setAttribute('aria-label', reproduciendo ? 'Pausar música' : 'Reproducir música');
+      botonMusica.title = reproduciendo ? 'Pausar música' : 'Reproducir música';
+      estadoMusica.textContent = reproduciendo ? 'Música reproduciéndose.' : 'Música pausada.';
+    }
+    function iniciarMusica() {
+      if (iniciandoMusica) return;
+      iniciandoMusica = true;
+      musica.volume = Number(controlVolumen.value) / 100;
+      musica.play().then(() => {
+        musicaIniciada = true;
+        iniciandoMusica = false;
+        removeEventListener('pointerdown', iniciarAlPrimerToque);
+        removeEventListener('keydown', iniciarAlPrimerToque);
+        actualizarControlMusica();
+      }).catch(error => {
+        iniciandoMusica = false;
+        estadoMusica.textContent = error.name === 'NotAllowedError'
+          ? 'El navegador bloqueó el inicio automático; toca la página para iniciar la música.'
+          : 'No se pudo reproducir cancion.mp3.';
+      });
+    }
+    function iniciarAlPrimerToque(event) {
+      if (!musicaIniciada && !(event && event.target.closest('#musica-toggle'))) iniciarMusica();
+    }
+    botonMusica.addEventListener('click', () => {
+      if (musica.paused) iniciarMusica();
+      else { musica.pause(); actualizarControlMusica() }
+    });
+    controlVolumen.addEventListener('input', () => {
+      musica.volume = Number(controlVolumen.value) / 100;
+      nivelMusica.textContent = controlVolumen.value + '%';
+    });
+    musica.addEventListener('error', () => {
+      estadoMusica.textContent = 'No se pudo cargar cancion.mp3.';
+    });
+    addEventListener('pointerdown', iniciarAlPrimerToque);
+    addEventListener('keydown', iniciarAlPrimerToque);
+    iniciarMusica();
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2, R = Math.random;
+    // Reparte las partículas parejo a lo largo del contorno del corazón
+    const curva = [], largos = [0]; for (let i = 0; i <= 600; i++) { const a = i / 600 * Math.PI * 2; curva.push([16 * Math.sin(a) ** 3 / 17, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 17]); if (i) largos.push(largos[i - 1] + Math.hypot(curva[i][0] - curva[i - 1][0], curva[i][1] - curva[i - 1][1])) }
+    const corazon = u => { const d = u * largos[600]; let i = 0; while (largos[i] < d) i++; return curva[i] };
+    const escenas = [
+      {
+        f: 'rosa', n: 'Toca la flor para que se abra.', fin: 'Floreció por completo, mi vida. Así floreces en mí.',
+        msgs: ['Con un toque tuyo, empieza a despertar.', 'Se abre como mi pecho cuando te veo.', 'Cada pétalo guarda un beso para ti.', 'Ya casi, mi cielo, una caricia más.'], t: 'Un universo para ti', x: 'Mi vida, en este universo la primera flor nació de polvo de estrellas, y nació para ti. Aquí cada cosa existe por una sola razón: amarte. Toma mi mano, que ya nos vamos.', b: 'Despegar contigo ♥'
+      },
+      {
+        f: 'planeta', n: 'Toca el planeta para sembrar flores y desliza para girarlo.', fin: 'Tu planeta ya florecio, mi vida, igual que yo desde que llegaste.',
+        msgs: ['Esta flor es por tu sonrisa.', 'Esta es por cada abrazo tuyo.', 'Esta es por la paz que me das.', 'Esta es por todos los días que me faltan por amarte.'], t: 'Planeta hecho para ti Mi Vida', x: 'Este mundo gira porque tú existes. Aquí amanece cuando sonríes y todas las flores se voltean a verte. Eres mi vida entera, y amarte es lo más bonito que hago con ella.', b: 'Volar a tu cielo'
+      },
+      {
+        f: 'luna', n: 'Desliza tu dedo por el cielo para llenarlo de estrellas.', fin: 'Mira qué bonito quedó tu cielo. Aun así, tú brillas más.',
+        msgs: ['Sigue, mi cielo, la luna ya te está mirando.', 'Cada estrella es un “te amo” que te guardé.', 'La luna se está sonrojando.', 'Un poquito más y no cabrá tanto amor.'], t: 'Mi cielo', x: 'La luna me confesó que está celosa, porque desde que llegaste ya nadie la mira igual. Mi cielo, en ti descanso, en ti sueño y en ti me pierdo feliz. Te amo de aquí hasta donde el universo se acaba, y de regreso mil veces.', b: 'Buscar a mi estrelli'
+      },
+      { f: 'nada', t: 'Mi estrelli', x: 'Hoy llueven estrellitas solo para ti. Atrápalas con tu dedo y guárdalas en el frasco: cada una trae algo que amo de ti.', b: 'Ir a tu corazoncito', juego: true },
+      { f: 'corazon', t: 'Mi corazoncito hermoso', x: 'Aquí vive el latido de todo este universo. Mantén presionado el botón y llénalo con nuestro amor.', b: 'Ver lo que te prometo', carga: true },
+      { f: 'corazon', final: true, t: 'Te amo, mi vida', x: 'Mi cielo, mi estrelli, mi corazoncito hermoso: prometo amarte en los días brillantes y abrazarte más fuerte en los nublados. Si volviera a nacer en cualquier galaxia, te buscaría hasta encontrarte, para amarte otra vez. Este universo es tuyo, y yo también.', n: 'Toca el corazón para recibir mi amor ♥', b: 'Volver a viajar juntos' }];
+    const amores = ['Amo tu sonrisa, porque ilumina hasta mi día más oscuro.', 'Amo tus ojitos, mis dos constelaciones favoritas.', 'Amo tu voz, la melodía en la que me quedaría a vivir.', 'Amo los besitos que me madnas, me hacen sentir siempre mejor, te amoooo.', 'Amo tu risa, que me enamora como la primera vez.', 'Amo tu forma de ser, tan única que ningún universo podría repetirte.', 'Amo amarte, mi estrelli, y no pienso parar nunca.'];
+    amores.splice(6, 0, 'Amo cómo me haces sentir en casa con solo mirarme.');
+    let pasos = 0, giro = 0, flores = [], luces = [], W, H, caja, actual = 0, warp = 0, carga = 0, apretando = false, guardadas = 0, cayendo = [], chispas = [], t = 0, antes = 0;
+    const N = 3600, polvo = Array.from({ length: N }, (_, i) => ({ i, a: R(), b: R(), c: R(), x: R() * innerWidth, y: R() * innerHeight }));
+    let fondo = [];
+    function medir() {
+      const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+      fondo = Array.from({ length: 220 }, () => ({ x: R() * 2 - 1, y: R() * 2 - 1, z: R() * .9 + .1, f: R() * TAU }))
+    }
+    function ubicar() { const r = fig.getBoundingClientRect(); caja = { w: r.width, h: r.height, x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.min(r.width, r.height) / 2 * .9, l: r.left, t: r.top } }
+    const tonos = ['#6d0836', '#940d4b', '#bd1761', '#e0337e', '#f8629f', '#ff9cc6'];
+    // Rosa en 3D: una superficie de pétalos en espiral
+    const TH = 420, XS = 14, petalos = []; let brote = 0, abre = 0;
+    function formar(ap) {
+      petalos.length = 0; for (let i = 0; i <= TH; i++) {
+        const th = -2 * Math.PI + i / TH * 17 * Math.PI, fi = Math.PI / 2 * Math.exp(-th / (8 * Math.PI)) * (.38 + .62 * ap), m = ((3.6 * th) % TAU + TAU) % TAU, X = 1 - .5 * (1.25 * (1 - m / Math.PI) ** 2 - .25) ** 2, fila = [];
+        for (let j = 0; j <= XS; j++) { const x = j / XS, y = 1.95653 * x * x * (1.27689 * x - 1) ** 2 * Math.sin(fi), d = X * (x * Math.sin(fi) + y * Math.cos(fi)); fila.push([d * Math.sin(th), X * (x * Math.cos(fi) - y * Math.sin(fi)), d * Math.cos(th)]) } petalos.push(fila)
+      }
+    }
+    function rosa() {
+      formar(abre); const c = Math.cos(t * .25), n = Math.sin(t * .25), ci = Math.cos(.95), si = Math.sin(.95), k = caja.r * 1.12 * (.6 + .4 * brote);
+      const v = petalos.map(f => f.map(([a, h, b]) => { const x = a * c + b * n, z = b * c - a * n, y = (h - .4) * ci - z * si; return [caja.x + x * k, caja.y - y * k, z * ci + (h - .4) * si] })), caras = [];
+      for (let i = 0; i < TH; i++)for (let j = 0; j < XS; j++) { const q = [v[i][j], v[i + 1][j], v[i + 1][j + 1], v[i][j + 1]]; caras.push({ q, z: (q[0][2] + q[2][2]) / 2, j, i }) }
+      caras.sort((a, b) => a.z - b.z); g.globalAlpha = brote; g.lineWidth = .8;
+      for (const { q, z, j, i } of caras) {
+        const borde = j === XS - 1, u = j / XS, luz = borde ? 84 : Math.max(22, Math.min(76, 26 + u * 34 + z * 16 + (i / TH < .3 ? 6 : 0)));
+        g.fillStyle = g.strokeStyle = `hsl(${336 - u * 4} ${borde ? 95 : 78}% ${luz}%)`; g.beginPath(); g.moveTo(q[0][0], q[0][1]); for (let m = 1; m < 4; m++)g.lineTo(q[m][0], q[m][1]); g.closePath(); g.fill(); g.stroke()
+      }
+    }
+    function meta(p, f) {
+      const r = caja.r; let x, y, col = '#e8368f', s = 1.4;
+      if (f === 'rosa') { const an = p.a * TAU + t * (.08 + p.c * .12), d = .9 + p.b * p.b * .5; x = Math.cos(an) * d * r; y = Math.sin(an) * d * r * .92; col = p.i % 3 ? '#e0337e' : '#fff'; s = p.i % 6 ? 0 : 1.5 }
+      else if (f === 'planeta') {
+        if (p.i < N * .68) { const v = p.a * 2 - 1, q = Math.sqrt(1 - v * v), an = p.b * TAU + t * .35 + giro; x = Math.cos(an) * q * r * .58; y = v * r * .58; const frente = Math.sin(an) * q; col = frente > 0 ? '#c2185b' : '#f58bbd'; s = frente > 0 ? 1.8 : 1.1 }
+        else { const an = p.a * TAU + t * .5 + giro, k = .85 + p.b * .2, u = Math.cos(an) * r * k, w = Math.sin(an) * r * k * .26; x = u * .96 - w * .28; y = u * .28 + w * .96; if (Math.sin(an) < 0 && Math.hypot(x, y) < r * .58) s = 0 }
+      }
+      else if (f === 'luna') {
+        if (p.i < N * .66) { let u, w, n = 0; do { const an = (p.a + n * .137) * TAU, d = Math.sqrt((p.b + n * .311) % 1); u = Math.cos(an) * d; w = Math.sin(an) * d; n++ } while (Math.hypot(u - .45, w + .22) < .82 && n < 40); x = u * r * .78; y = w * r * .78; col = p.i % 4 ? '#e8368f' : '#8e0f4c' }
+        else { x = (p.a - .5) * r * 2.3; y = (p.b - .5) * r * 1.9 + Math.sin(t + p.c * TAU) * 6; col = p.i % 2 ? '#f06aab' : '#c2185b'; s = 1 }
+      }
+      else if (f === 'corazon') { const lleno = actual === 5 ? 1 : carga, lat = 1 + (quieto ? 0 : Math.pow(Math.max(0, Math.sin(t * (3 + lleno * 3))), 6) * .08); const [u, w] = corazon(p.a), k = (p.i < N * .35 ? 1 : Math.sqrt(p.b)) * lat * r * .95; x = u * k; y = w * k; const on = p.i < N * .35 || p.c < lleno; col = on ? (p.i % 5 ? '#d81b6a' : '#e8368f') : '#f7a1c8'; s = on ? 1.8 : 1 }
+      else { return { x: p.a * W, y: p.b * H, col: '#e0559a', s: .8 } }
+      return { x: caja.x + x, y: caja.y + y, col, s }
+    }
+    function cuadro(ms) {
+      const dt = Math.min((ms - antes) / 1000 || 0, .05); antes = ms; t += quieto ? 0 : dt; ubicar();
+      g.clearRect(0, 0, W, H); warp = Math.max(0, warp - dt * .9);
+      for (const e of fondo) {
+        const z0 = e.z; e.z -= dt * (quieto ? 0 : .01 + warp * warp * 1.4); if (e.z < .08) { e.z = 1; e.x = R() * 2 - 1; e.y = R() * 2 - 1 }
+        const X = W / 2 + e.x / e.z * W * .35, Y = H / 2 + e.y / e.z * H * .35; g.globalAlpha = .35 + .45 * Math.abs(Math.sin(t + e.f)); g.fillStyle = g.strokeStyle = e.f < 3 ? '#fff' : '#e0559a';
+        if (warp > .05 && e.z <= z0) { g.lineWidth = 1.2; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + (X - W / 2) * warp * .25, Y + (Y - H / 2) * warp * .25); g.stroke() } else g.fillRect(X, Y, 2.2, 2.2)
+      }
+      const f = escenas[actual].f;
+      if (actual === 4) {
+        carga = Math.min(1, Math.max(0, carga + (apretando ? dt / 2.5 : carga < 1 ? -dt / 3 : 0))); const b = $('seguir'), m = $('mantener');
+        if (m) { m.style.setProperty('--p', carga * 100 + '%'); if (carga >= 1 && b.hidden) { b.hidden = false; m.hidden = true; $('nota').textContent = '¡Se llenó! Así de ilimunado tienes micorazón, mi corazoncito hermoso.'; explotar(caja.x, caja.y, 90) } }
+      }
+      const k = quieto ? 1 : Math.min(1, dt * 3.5);
+      const lista = polvo.map(p => { const m = meta(p, f); p.x += (m.x - p.x) * k; p.y += (m.y - p.y) * k; p.m = m; return p });
+      for (const p of lista) { const m = p.m; if (!m.s || (f === 'nada' && p.i % 4)) continue; g.globalAlpha = f === 'nada' ? .5 : .92; g.fillStyle = m.col; g.fillRect(p.x - m.s * .7, p.y - m.s * .7, m.s * 1.4, m.s * 1.4) }
+      brote = f === 'rosa' ? Math.min(1, brote + (quieto ? 1 : dt * .8)) : 0; if (f === 'rosa') { abre += (pasos / 5 - abre) * (quieto ? 1 : Math.min(1, dt * 4)); rosa() }
+      if (f === 'planeta') { const rr = caja.r * .58; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const fl of flores) { const q = Math.sqrt(1 - fl.v * fl.v), an = fl.an + t * .35 + giro, z = Math.sin(an) * q; if (z < 0) continue; const x = caja.x + Math.cos(an) * q * rr, y = caja.y + fl.v * rr, tam = 18 + z * 16; g.globalAlpha = Math.min(1, .4 + z); g.fillStyle = '#fff'; g.font = tam + 'px sans-serif'; g.fillText('✿', x, y); g.fillStyle = '#c2185b'; g.beginPath(); g.arc(x, y, tam * .12, 0, TAU); g.fill() } g.textBaseline = 'alphabetic' }
+      if (f === 'luna') { g.textAlign = 'center'; luces.forEach((l, i) => { g.globalAlpha = .65 + .35 * Math.sin(t * 3 + i); g.fillStyle = i % 3 ? '#fff' : '#c2185b'; g.font = l.s + 'px sans-serif'; g.fillText('✦', l.x, l.y) }) }
+      // destellos y estrellas fugaces
+      if (!quieto) {
+        g.fillStyle = '#fff'; for (let i = 0; i < 14; i++) { const v = Math.sin(t * 1.6 + i * 2.3); if (v <= 0) continue; const p = polvo[i * 251 % N], z = v * v * 9; g.globalAlpha = v; g.beginPath(); g.moveTo(p.x, p.y - z); g.quadraticCurveTo(p.x, p.y, p.x + z, p.y); g.quadraticCurveTo(p.x, p.y, p.x, p.y + z); g.quadraticCurveTo(p.x, p.y, p.x - z, p.y); g.quadraticCurveTo(p.x, p.y, p.x, p.y - z); g.fill() }
+        const u = (t % 3.5) / 1.1; if (u < 1) { const n = Math.floor(t / 3.5), x = W * (.1 + (n * .37) % .6) + u * W * .45, y = H * (.04 + (n * .23) % .3) + u * H * .18, l = g.createLinearGradient(x - 90, y - 36, x, y); l.addColorStop(0, '#fff0'); l.addColorStop(1, '#fff'); g.globalAlpha = Math.sin(u * Math.PI); g.strokeStyle = l; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 90, y - 36); g.lineTo(x, y); g.stroke() }
+      }
+      if (escenas[actual].juego) lluvia(dt);
+      g.textAlign = 'center'; chispas = chispas.filter(c => c.v > 0);
+      for (const c of chispas) { c.v -= dt * .7; c.x += c.dx * dt; c.y += c.dy * dt; c.dy += 40 * dt; g.globalAlpha = Math.max(0, c.v); g.fillStyle = c.col; g.font = c.s + 'px sans-serif'; g.fillText('♥', c.x, c.y) }
+      g.globalAlpha = 1; requestAnimationFrame(cuadro)
+    }
+    function explotar(x, y, n) { if (quieto) return; for (let i = 0; i < n; i++) { const a = R() * TAU, v = 40 + R() * 190; chispas.push({ x, y, dx: Math.cos(a) * v, dy: Math.sin(a) * v - 40, v: .8 + R() * .7, s: 10 + R() * 18, col: ['#c2185b', '#ff5fa8', '#fff'][i % 3] }) } }
+    function mostrar(i) {
+      actual = i; const e = escenas[i]; $('titulo').textContent = e.t; $('texto').textContent = e.x; $('nota').textContent = e.n || '';
+      const b = $('seguir'); b.textContent = e.b; b.hidden = !!(e.juego || e.carga || e.msgs); pasos = 0; abre = 0; giro = 0; flores = []; luces = []; fig.innerHTML = ''; $('mantener')?.remove(); carga = 0; apretando = false;
+      if (e.juego) sembrarLluvia(b);
+      if (e.msgs || e.final) tocable(e, i);
+      if (e.carga) {
+        const m = document.createElement('button'); m.className = 'btn'; m.id = 'mantener'; m.textContent = 'Mantén presionado ♥';
+        const on = ev => { ev.preventDefault(); apretando = true }, off = () => apretando = false;
+        m.onpointerdown = ev => { m.setPointerCapture(ev.pointerId); on(ev) }; m.onpointerup = m.onpointercancel = m.onlostpointercapture = m.onblur = off;
+        m.onkeydown = ev => { if (ev.key === ' ' || ev.key === 'Enter') on(ev) }; m.onkeyup = off; m.oncontextmenu = ev => ev.preventDefault(); panel.appendChild(m)
+      }
+      if (i === 5) setTimeout(() => explotar(caja.x, caja.y, 110), 700)
+    }
+    // Lluvia de estrellas que se atrapan y se guardan en un frasco
+    function sembrarLluvia(b) {
+      guardadas = 0; $('nota').textContent = 'Tu frasco está esperando ' + amores.length + ' estrellitas.';
+      cayendo = amores.map((frase, j) => {
+        const el = document.createElement('button'); el.className = 'estrella'; el.textContent = '★'; el.setAttribute('aria-label', 'Atrapar estrella ' + (j + 1));
+        const o = { el, x: .1 + ((j * .618) % 1) * .8, y: j / amores.length, v: .1 + (j % 3) * .025 };
+        el.onclick = () => {
+          if (o.lista) return; o.lista = true; const q = el.getBoundingClientRect(), n = guardadas++; o.desde = { x: q.left + q.width / 2, y: q.top + q.height / 2, k: 0, n }; el.remove(); explotar(o.desde.x, o.desde.y, 14);
+          $('nota').textContent = frase; if (guardadas === amores.length) { b.hidden = false; $('texto').textContent = '¡Llenaste el frasco, mi estrellita! Así guardo yo cada cosa que amo de ti.' } else $('texto').textContent = guardadas + ' de ' + amores.length + ' estrellitas en tu frasco. Sigue, mi cielo.'
+        };
+        fig.appendChild(el); return o
+      })
+    }
+    function estrellita(x, y, r, col) { g.fillStyle = col; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, d = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d) } g.closePath(); g.fill() }
+    function lluvia(dt) {
+      const alto = Math.min(caja.h * .42, 150), ancho = alto * .95, cx = caja.x, base = caja.t + caja.h - 6, top = base - alto, zona = top - caja.t - 20;
+      // frasco de cristal
+      g.globalAlpha = 1; g.fillStyle = '#ffffff66'; g.strokeStyle = '#c2185b'; g.lineWidth = 3; g.beginPath(); g.roundRect(cx - ancho / 2, top + 16, ancho, alto - 16, 26); g.fill(); g.stroke();
+      g.fillStyle = '#c2185b'; g.beginPath(); g.roundRect(cx - ancho * .34, top, ancho * .68, 18, 7); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - ancho * .38, top + 40); g.lineTo(cx - ancho * .38, base - 28); g.stroke();
+      for (const o of cayendo) {
+        if (!o.lista) {
+          if (!quieto) { o.y = (o.y + dt * o.v) % 1 } o.el.style.left = o.x * caja.w + 'px'; o.el.style.top = 24 + o.y * Math.max(0, zona - 24) + 'px';
+          const px = caja.l + o.x * caja.w, py = caja.t + 24 + o.y * Math.max(0, zona - 24), l = g.createLinearGradient(px, py - 55, px, py); l.addColorStop(0, '#fff0'); l.addColorStop(1, '#fff'); g.strokeStyle = l; g.lineWidth = 3; g.beginPath(); g.moveTo(px, py - 55); g.lineTo(px, py - 14); g.stroke()
+        }
+        else {
+          const d = o.desde; d.k = Math.min(1, d.k + (quieto ? 1 : dt * 1.8)); const fx = cx + ((d.n % 4) - 1.5) * ancho * .21 + (d.n > 3 ? 8 : -4), fy = base - 24 - Math.floor(d.n / 4) * 34 - (d.n % 2) * 8, k = d.k * d.k * (3 - 2 * d.k);
+          estrellita(d.x + (fx - d.x) * k, d.y + (fy - d.y) * k - Math.sin(k * Math.PI) * 50, 15, d.n % 2 ? '#c2185b' : '#ff4f9a')
+        }
+      }
+    }
+    // Zona táctil sobre la figura: tocar y deslizar
+    function tocable(e, i) {
+      const z = document.createElement('button'); z.className = 'toque'; z.setAttribute('aria-label', e.n);
+      let abajo = false, lx = 0, ly = 0, movido = 0, recorrido = 0, mimo = 0;
+      const avanzar = () => { if (pasos >= 5) return; pasos++; if (pasos === 5) { $('seguir').hidden = false; $('nota').textContent = e.fin; explotar(caja.x, caja.y, 70) } else $('nota').textContent = e.msgs[pasos - 1] + ' (' + pasos + ' de 5)' };
+      const lucero = (x, y) => { luces.push({ x, y, s: 12 + R() * 20 }); if (luces.length > 90) luces.shift() };
+      z.onpointerdown = v => { abajo = true; movido = 0; lx = v.clientX; ly = v.clientY; z.setPointerCapture(v.pointerId) };
+      z.onpointermove = v => {
+        if (!abajo) return; const dx = v.clientX - lx, d = Math.hypot(dx, v.clientY - ly); lx = v.clientX; ly = v.clientY; movido += d;
+        if (e.f === 'planeta') giro -= dx * .012;
+        if (e.f === 'luna') { recorrido += d; if (recorrido % 24 < d) lucero(lx, ly); if (recorrido > 180) { recorrido = 0; avanzar() } }
+      };
+      z.onpointerup = z.onpointercancel = () => abajo = false;
+      z.onclick = v => {
+        if (v.detail && movido > 10) return; const x = v.detail ? v.clientX : caja.x, y = v.detail ? v.clientY : caja.y;
+        explotar(x, y, e.final ? 45 : 14);
+        if (e.final) { const frases = ['Te amo, mi vida.', 'Te amo, mi cielo.', 'Te amo, mi estrellita.', 'Te amo, mi corazoncito hermoso.', 'Y mañana te voy a amar todavía más.']; $('nota').textContent = frases[mimo++ % frases.length]; return }
+        if (e.f === 'planeta') flores.push({ v: [-.45, .3, -.05, .55, -.65][flores.length % 5] + (flores.length > 4 ? (R() - .5) * .3 : 0), an: Math.PI / 2 - t * .35 - giro + [-.8, .7, 0, -.45, .4][flores.length % 5] });
+        if (e.f === 'luna') for (let n = 0; n < 5; n++)lucero(x + (R() - .5) * 110, y + (R() - .5) * 110);
+        avanzar()
+      };
+      fig.appendChild(z)
+    }
+    // Transición estilo hyperspace: las estrellas pasan volando hacia el siguiente destino
+    const telon = $('telon'), h = telon.getContext('2d'); let viajando = false;
+    const tramo = (k, a, b) => Math.min(1, Math.max(0, (k - a) / (b - a)));
+    function viajar(sig) {
+      if (viajando) return; if (quieto) { mostrar(sig); scrollTo(0, 0); return } viajando = true;
+      const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, al = innerHeight;
+      telon.width = w * d; telon.height = al * d; h.setTransform(d, 0, 0, d, 0, 0);
+      telon.hidden = false;
+      const ini = performance.now(), estrellas = Array.from({ length: 260 }, () => ({
+        x: R() * 2 - 1, y: R() * 2 - 1, z: R(), f: R() * TAU,
+        c: R() > .82 ? '#ff8fc7' : R() > .65 ? '#b9b6ff' : '#ffffff'
+      }));
+      let cambiado = false, anterior = ini;
+      function paso(ms) {
+        const dt = Math.min((ms - anterior) / 1000, .05); anterior = ms;
+        const k = Math.min(1, (ms - ini) / 3000);
+        if (k >= .42 && !cambiado) { cambiado = true; mostrar(sig); scrollTo(0, 0) }
+        h.clearRect(0, 0, w, al);
+        const fondoViaje = h.createRadialGradient(w / 2, al / 2, 0, w / 2, al / 2, Math.max(w, al) * .7);
+        fondoViaje.addColorStop(0, '#17143b'); fondoViaje.addColorStop(.48, '#090820'); fondoViaje.addColorStop(1, '#02030a');
+        h.fillStyle = fondoViaje; h.fillRect(0, 0, w, al);
+        const velocidad = .08 + k * k * .78;
+        h.globalCompositeOperation = 'lighter';
+        for (const e of estrellas) {
+          e.z -= dt * velocidad;
+          if (e.z < .04) { e.z = 1; e.x = R() * 2 - 1; e.y = R() * 2 - 1 }
+          const factor = .34 / e.z;
+          const px = w / 2 + e.x * w * factor;
+          const py = al / 2 + e.y * al * factor;
+          const anteriorZ = e.z + dt * velocidad * 2;
+          const prevFactor = .34 / anteriorZ;
+          const px0 = w / 2 + e.x * w * prevFactor;
+          const py0 = al / 2 + e.y * al * prevFactor;
+          h.globalAlpha = Math.min(1, (1 - e.z) * 1.4);
+          h.strokeStyle = e.c; h.lineWidth = .7 + k * 2.8;
+          h.beginPath(); h.moveTo(px0, py0); h.lineTo(px, py); h.stroke();
+        }
+        h.globalCompositeOperation = 'source-over';
+        h.globalAlpha = 1;
+        const letrero = Math.min(tramo(k, .22, .36), 1 - tramo(k, .68, .82));
+        if (letrero > 0) {
+          const t1 = escenas[sig].t;
+          h.textAlign = 'center'; h.textBaseline = 'middle';
+          h.shadowColor = '#ff72b7'; h.shadowBlur = 20;
+          h.fillStyle = '#fff'; h.font = '700 14px Quicksand, sans-serif';
+          h.globalAlpha = letrero; h.fillText('viajando por las estrellas…', w / 2, al / 2 - 58);
+          let tam = 52;
+          do { h.font = tam + 'px Parisienne, cursive' } while (h.measureText(t1).width > w - 40 && --tam > 24);
+          h.fillText(t1, w / 2, al / 2);
+          h.shadowBlur = 0;
+        }
+        if (k < 1) requestAnimationFrame(paso); else { telon.hidden = true; viajando = false }
+      }
+      paso(ini)
+    }
+    $('seguir').onclick = () => viajar((actual + 1) % escenas.length);
+    addEventListener('pointerdown', e => { if (!e.target.closest('button') && !e.target.closest('#control-musica')) explotar(e.clientX, e.clientY, 6) });
+    addEventListener('resize', medir); medir(); mostrar(0); ubicar(); requestAnimationFrame(cuadro);
+  </script>
+
+</body>
+
+</html>
